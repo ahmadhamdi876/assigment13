@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Kanban</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+      <div class="navbar-container">
+        <div class="logo">
+          <div class="logo-icon">
+            <span></span>
+            <span></span>
+          </div>
+
+          <span>Kanban</span>
+        </div>
+
+        <button class="add-btn" type="button">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="modal-overlay" id="taskModalOverlay" hidden>
+      <div
+        class="task-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="taskModalTitle"
+      >
+        <div class="modal-header">
+          <h2 id="taskModalTitle">Add Task</h2>
+          <button class="modal-close" type="button" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="taskForm" novalidate>
+          <div class="form-group">
+            <label for="taskTitle">Title</label>
+            <input id="taskTitle" name="title" type="text" required class="title" />
+            <p class="form-error" id="titleError" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority" class="size" name="priority">
+                <option value="small">Small</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="taskDate">Date</label>
+              <input id="taskDate" class="date" name="date" type="date" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDescription">Description</label>
+            <textarea
+              id="taskDescription"
+              name="description"
+              rows="5"
+              class="desc"
+            ></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button class="modal-cancel-btn" type="button">Cancel</button>
+            <button class="modal-add-btn add" type="submit">Add</button>
+            <button class="modal-update-btn updata d-none s" type="submit">update</button>
+
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= MAIN ================= -->
+    <main class="main-content">
+      <div class="kanban-board">
+        <!-- ================= TO DO ================= -->
+        <section class="column todo-column">
+          <div class="column-header">
+            <div class="column-icon todo-icon">
+              <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+
+            <div class="column-title">
+              <h2>To Do</h2>
+              <span>1 task</span>
+            </div>
+          </div>
+ 
+          <!-- Task -->
+          <div class="task-card d">
+             <div class="empty-state">
+            <div class="empty-folder">
+              <i class="fa-regular fa-folder-open"></i>
+            </div>
+
+            <p>No tasks yet</p>
+
+            <span>Click + to add one</span>
+          </div>
+          </div>
+        </section>
+
+        <!-- ================= IN PROGRESS ================= -->
+        <section class="column">
+          <div class="column-header">
+            <div class="column-icon progress-icon">
+              <i class="fa-solid fa-spinner"></i>
+            </div>
+
+            <div class="column-title">
+              <h2>In Progress</h2>
+              <span>0 tasks</span>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+        <div class="w pro">
+             <div class="empty-state ff">
+            <div class="empty-folder">
+              <i class="fa-regular fa-folder-open"></i>
+            </div>
+
+            <p>No tasks yet</p>
+
+            <span>Click + to add one</span>
+          </div>
+        </div>
+        </section>
+
+        <!-- ================= COMPLETED ================= -->
+        <section class="column">
+          
+             <div class="column-header">
+            <div class="column-icon completed-icon">
+              <i class="fa-solid fa-check"></i>
+            </div>
+
+            <div class="column-title">
+              <h2>Completed</h2>
+              <span>0 tasks</span>
+            </div>
+          </div>
+          
+ 
+          <!-- Empty State -->
+          <div class="w com d">
+             <div class="empty-state ff">
+            <div class="empty-folder">
+              <i class="fa-regular fa-folder-open"></i>
+            </div>
+
+            <p>No tasks yet</p>
+
+            <span>Click + to add one</span>
+          </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <p>
+        Made with
+        <i class="fa-solid fa-heart"></i>
+        by Route Academy
+      </p>
+    </footer>
+    <script src="index.js"></script>
+  </body>
+</html>
